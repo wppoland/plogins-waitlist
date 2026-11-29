@@ -24,7 +24,7 @@ return [
     'features'   => [
         [
             'en' => ['title' => 'Demand analytics', 'desc' => 'WooCommerce > Waitlist: Analytics, pending signups per product, top out-of-stock demand, demand and subscriber CSV exports.'],
-            'pl' => ['title' => 'Analityka popytu', 'desc' => 'Ekran WooCommerce > Waitlist: Analytics, oczekujące zapisy per produkt, produkty bez towaru z największym popytem, eksport CSV popytu i subskrybentów.'],
+            'pl' => ['title' => 'Analityka popytu', 'desc' => 'Ekran WooCommerce > Waitlist: Analytics, oczekujące zapisy dla każdego produktu, najbardziej poszukiwane produkty, których brak w magazynie, eksport CSV popytu i subskrybentów.'],
         ],
         [
             'en' => ['title' => 'Double opt-in', 'desc' => 'WooCommerce > Waitlist: Double Opt-In, optional email confirmation before signup. Links expire after seven days.'],
@@ -36,7 +36,7 @@ return [
         ],
         [
             'en' => ['title' => 'Category segmentation', 'desc' => 'WooCommerce > Waitlist: Segmentation, notify only for selected product categories (include or exclude).'],
-            'pl' => ['title' => 'Segmentacja kategorii', 'desc' => 'WooCommerce > Waitlist: Segmentation, powiadomienia tylko dla wybranych kategorii (include/exclude).'],
+            'pl' => ['title' => 'Segmentacja kategorii', 'desc' => 'WooCommerce > Waitlist: Segmentation, powiadomienia tylko dla wybranych kategorii (uwzględnij lub wyklucz).'],
         ],
         [
             'en' => ['title' => 'Advanced CSV export', 'desc' => 'Demand CSV with SKU, stock status, categories and URLs; subscriber CSV with product metadata.'],
