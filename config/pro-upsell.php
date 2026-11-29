@@ -17,10 +17,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'Demand analytics, double opt-in, scheduled sends, category segmentation and advanced CSV export ship in the current PRO release.',
-        'pl' => 'Analityka popytu, double opt-in, harmonogramy wysyłki, segmentacja kategorii i zaawansowany eksport CSV są dostępne w bieżącym wydaniu PRO.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Demand analytics', 'desc' => 'WooCommerce > Waitlist: Analytics, pending signups per product, top out-of-stock demand, demand and subscriber CSV exports.'],
