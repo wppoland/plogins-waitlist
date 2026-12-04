@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Waitlist &#8211; Back in Stock for WooCommerce "
 "- Stable (latest release)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-waitlist\n"
-"POT-Creation-Date: 2026-11-25T14:32:02+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:48:12+00:00\n"
 "PO-Revision-Date: 2026-07-17 09:54:27+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -106,7 +106,8 @@ msgstr "Lo que %s añade"
 msgid "Plogins Waitlist"
 msgstr "Plogins Waitlist"
 
-#: src/Admin/Settings.php:49 src/Elementor/WaitlistWidget.php:75
+#: src/Admin/Settings.php:49 src/Admin/Subscribers.php:117
+#: src/Elementor/WaitlistWidget.php:75
 msgid "Waitlist"
 msgstr "Lista de espera"
 
@@ -114,7 +115,7 @@ msgstr "Lista de espera"
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings.php:67 src/Admin/Subscribers.php:115
+#: src/Admin/Settings.php:67 src/Admin/Subscribers.php:117
 msgid "Subscribers"
 msgstr "Suscriptores"
 
@@ -713,19 +714,19 @@ msgstr ""
 msgid "More information"
 msgstr "Más información"
 
-#: src/Admin/Subscribers.php:65 src/Admin/Subscribers.php:133
+#: src/Admin/Subscribers.php:65 src/Admin/Subscribers.php:135
 msgid "Security check failed."
 msgstr "La comprobación de seguridad falló."
 
-#: src/Admin/Subscribers.php:114 src/Admin/Subscribers.php:242
+#: src/Admin/Subscribers.php:115 src/Admin/Subscribers.php:244
 msgid "Waitlist Subscribers"
 msgstr "Suscriptores de la lista de espera"
 
-#: src/Admin/Subscribers.php:248
+#: src/Admin/Subscribers.php:250
 msgid "Subscriber removed from the waitlist."
 msgstr ""
 
-#: src/Admin/Subscribers.php:252
+#: src/Admin/Subscribers.php:254
 msgid ""
 "Everyone who asked to be notified when an out-of-stock product returns. When "
 "you restock a product, pending subscribers are emailed automatically and "
@@ -736,63 +737,63 @@ msgstr ""
 "un correo electrónico automáticamente y pasan a \"Notificados\"."
 
 #. translators: %s: product name.
-#: src/Admin/Subscribers.php:261
+#: src/Admin/Subscribers.php:263
 #, php-format
 msgid "Showing waiting subscribers for: %s"
 msgstr "Mostrando suscriptores en espera para: %s"
 
-#: src/Admin/Subscribers.php:267 src/Admin/Subscribers.php:322
+#: src/Admin/Subscribers.php:269 src/Admin/Subscribers.php:324
 msgid "Show all subscribers"
 msgstr "Mostrar todos los suscriptores"
 
-#: src/Admin/Subscribers.php:277
+#: src/Admin/Subscribers.php:279
 msgid "Total"
 msgstr "Total"
 
-#: src/Admin/Subscribers.php:281 src/Admin/Subscribers.php:374
+#: src/Admin/Subscribers.php:283 src/Admin/Subscribers.php:376
 msgid "Waiting"
 msgstr "Esperando"
 
-#: src/Admin/Subscribers.php:285 src/Admin/Subscribers.php:346
-#: src/Admin/Subscribers.php:372 src/Service/WaitlistPrivacyService.php:133
+#: src/Admin/Subscribers.php:287 src/Admin/Subscribers.php:348
+#: src/Admin/Subscribers.php:374 src/Service/WaitlistPrivacyService.php:133
 msgid "Notified"
 msgstr "Notificados"
 
-#: src/Admin/Subscribers.php:293
+#: src/Admin/Subscribers.php:295
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
-#: src/Admin/Subscribers.php:298
+#: src/Admin/Subscribers.php:300
 msgid "Search subscribers by email"
 msgstr "Buscar suscriptores por correo electrónico"
 
-#: src/Admin/Subscribers.php:299
+#: src/Admin/Subscribers.php:301
 msgid "Search by email"
 msgstr "Buscar por correo electrónico"
 
-#: src/Admin/Subscribers.php:300
+#: src/Admin/Subscribers.php:302
 msgid "Search"
 msgstr "Buscar"
 
-#: src/Admin/Subscribers.php:302
+#: src/Admin/Subscribers.php:304
 msgid "Clear"
 msgstr "Borrar"
 
-#: src/Admin/Subscribers.php:310
+#: src/Admin/Subscribers.php:312
 msgid "No matching subscribers"
 msgstr "No hay suscriptores que coincidan"
 
 #. translators: %s: search term.
-#: src/Admin/Subscribers.php:315
+#: src/Admin/Subscribers.php:317
 #, php-format
 msgid "No subscribers match \"%s\"."
 msgstr "Ningún suscriptor coincide con \"%s\"."
 
-#: src/Admin/Subscribers.php:329
+#: src/Admin/Subscribers.php:331
 msgid "No subscribers yet"
 msgstr "Aún no hay suscriptores"
 
-#: src/Admin/Subscribers.php:331
+#: src/Admin/Subscribers.php:333
 msgid ""
 "When a product is out of stock, shoppers can join its waitlist from the "
 "product page. Their requests will appear here, and they will be emailed "
@@ -802,42 +803,42 @@ msgstr ""
 "espera desde la página del producto. Sus solicitudes aparecerán aquí y se "
 "enviarán por correo electrónico automáticamente tan pronto como reabastezca."
 
-#: src/Admin/Subscribers.php:335
+#: src/Admin/Subscribers.php:337
 msgid "Review waitlist settings"
 msgstr "Revisar ajustes de la lista de espera"
 
-#: src/Admin/Subscribers.php:343
+#: src/Admin/Subscribers.php:345
 msgid "ID"
 msgstr "ID"
 
-#: src/Admin/Subscribers.php:344 src/Service/WaitlistPrivacyService.php:131
+#: src/Admin/Subscribers.php:346 src/Service/WaitlistPrivacyService.php:131
 #: templates/myaccount/waitlists.php:39
 msgid "Product"
 msgstr "Producto"
 
-#: src/Admin/Subscribers.php:345
+#: src/Admin/Subscribers.php:347
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: src/Admin/Subscribers.php:347 templates/myaccount/waitlists.php:41
+#: src/Admin/Subscribers.php:349 templates/myaccount/waitlists.php:41
 msgid "Subscribed"
 msgstr "Suscrito"
 
-#: src/Admin/Subscribers.php:348 templates/myaccount/waitlists.php:42
+#: src/Admin/Subscribers.php:350 templates/myaccount/waitlists.php:42
 msgid "Actions"
 msgstr "Acciones"
 
-#: src/Admin/Subscribers.php:388
+#: src/Admin/Subscribers.php:390
 msgid "Remove this subscriber from the waitlist?"
 msgstr ""
 
 #. translators: %s: subscriber email.
-#: src/Admin/Subscribers.php:389
+#: src/Admin/Subscribers.php:391
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
-#: src/Admin/Subscribers.php:391
+#: src/Admin/Subscribers.php:393
 msgid "Remove"
 msgstr ""
 
@@ -1000,6 +1001,12 @@ msgstr ""
 #: templates/single-product/waitlist-form.php:104
 msgid "Sending…"
 msgstr "Enviando…"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:760
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Confirmation shown after a customer leaves a waitlist from My Account. "

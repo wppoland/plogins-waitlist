@@ -137,6 +137,12 @@ Plogins Waitlist does not connect to any external services. Back-in-stock notifi
 
 Plogins Waitlist is fully translatable and ships the `plogins-waitlist.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Waitlist stores each subscriber's email address, product, user ID and dates in a table in your WordPress database and emails them through your site's own mail setup when the product is back in stock; it sets no cookies and sends no data to external services.
+
+Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogins-waitlist/privacy/)
+
 == Changelog ==
 
 = 1.1.17 =

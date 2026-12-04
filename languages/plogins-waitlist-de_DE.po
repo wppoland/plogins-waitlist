@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plogins Waitlist for WooCommerce 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-waitlist\n"
-"POT-Creation-Date: 2026-11-25T14:32:02+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:48:12+00:00\n"
 "PO-Revision-Date: 2026-07-07 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: German <de@li.org>\n"
@@ -109,7 +109,8 @@ msgstr "Was %s ergänzt"
 msgid "Plogins Waitlist"
 msgstr "Plogins Waitlist"
 
-#: src/Admin/Settings.php:49 src/Elementor/WaitlistWidget.php:75
+#: src/Admin/Settings.php:49 src/Admin/Subscribers.php:117
+#: src/Elementor/WaitlistWidget.php:75
 msgid "Waitlist"
 msgstr "Warteliste"
 
@@ -117,7 +118,7 @@ msgstr "Warteliste"
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings.php:67 src/Admin/Subscribers.php:115
+#: src/Admin/Settings.php:67 src/Admin/Subscribers.php:117
 msgid "Subscribers"
 msgstr "Abonnenten"
 
@@ -713,19 +714,19 @@ msgstr ""
 msgid "More information"
 msgstr "Weitere Informationen"
 
-#: src/Admin/Subscribers.php:65 src/Admin/Subscribers.php:133
+#: src/Admin/Subscribers.php:65 src/Admin/Subscribers.php:135
 msgid "Security check failed."
 msgstr "Sicherheitsüberprüfung fehlgeschlagen."
 
-#: src/Admin/Subscribers.php:114 src/Admin/Subscribers.php:242
+#: src/Admin/Subscribers.php:115 src/Admin/Subscribers.php:244
 msgid "Waitlist Subscribers"
 msgstr "Abonnenten auf der Warteliste"
 
-#: src/Admin/Subscribers.php:248
+#: src/Admin/Subscribers.php:250
 msgid "Subscriber removed from the waitlist."
 msgstr ""
 
-#: src/Admin/Subscribers.php:252
+#: src/Admin/Subscribers.php:254
 msgid ""
 "Everyone who asked to be notified when an out-of-stock product returns. When "
 "you restock a product, pending subscribers are emailed automatically and "
@@ -737,63 +738,63 @@ msgstr ""
 "Status „Benachrichtigt“ verschoben."
 
 #. translators: %s: product name.
-#: src/Admin/Subscribers.php:261
+#: src/Admin/Subscribers.php:263
 #, php-format
 msgid "Showing waiting subscribers for: %s"
 msgstr "Wartende Abonnenten werden angezeigt für: %s"
 
-#: src/Admin/Subscribers.php:267 src/Admin/Subscribers.php:322
+#: src/Admin/Subscribers.php:269 src/Admin/Subscribers.php:324
 msgid "Show all subscribers"
 msgstr "Alle Abonnenten anzeigen"
 
-#: src/Admin/Subscribers.php:277
+#: src/Admin/Subscribers.php:279
 msgid "Total"
 msgstr "Gesamt"
 
-#: src/Admin/Subscribers.php:281 src/Admin/Subscribers.php:374
+#: src/Admin/Subscribers.php:283 src/Admin/Subscribers.php:376
 msgid "Waiting"
 msgstr "Warten"
 
-#: src/Admin/Subscribers.php:285 src/Admin/Subscribers.php:346
-#: src/Admin/Subscribers.php:372 src/Service/WaitlistPrivacyService.php:133
+#: src/Admin/Subscribers.php:287 src/Admin/Subscribers.php:348
+#: src/Admin/Subscribers.php:374 src/Service/WaitlistPrivacyService.php:133
 msgid "Notified"
 msgstr "Benachrichtigt"
 
-#: src/Admin/Subscribers.php:293
+#: src/Admin/Subscribers.php:295
 msgid "Export CSV"
 msgstr "CSV exportieren"
 
-#: src/Admin/Subscribers.php:298
+#: src/Admin/Subscribers.php:300
 msgid "Search subscribers by email"
 msgstr "Suche nach Abonnenten per E-Mail"
 
-#: src/Admin/Subscribers.php:299
+#: src/Admin/Subscribers.php:301
 msgid "Search by email"
 msgstr "Suche per E-Mail"
 
-#: src/Admin/Subscribers.php:300
+#: src/Admin/Subscribers.php:302
 msgid "Search"
 msgstr "Suchen"
 
-#: src/Admin/Subscribers.php:302
+#: src/Admin/Subscribers.php:304
 msgid "Clear"
 msgstr "Zurücksetzen"
 
-#: src/Admin/Subscribers.php:310
+#: src/Admin/Subscribers.php:312
 msgid "No matching subscribers"
 msgstr "Keine passenden Abonnenten"
 
 #. translators: %s: search term.
-#: src/Admin/Subscribers.php:315
+#: src/Admin/Subscribers.php:317
 #, php-format
 msgid "No subscribers match \"%s\"."
 msgstr "Keine Abonnenten stimmen mit \"%s\" überein."
 
-#: src/Admin/Subscribers.php:329
+#: src/Admin/Subscribers.php:331
 msgid "No subscribers yet"
 msgstr "Noch keine Abonnenten"
 
-#: src/Admin/Subscribers.php:331
+#: src/Admin/Subscribers.php:333
 msgid ""
 "When a product is out of stock, shoppers can join its waitlist from the "
 "product page. Their requests will appear here, and they will be emailed "
@@ -804,42 +805,42 @@ msgstr ""
 "und sie werden automatisch per E-Mail benachrichtigt, sobald du wieder "
 "auffüllst."
 
-#: src/Admin/Subscribers.php:335
+#: src/Admin/Subscribers.php:337
 msgid "Review waitlist settings"
 msgstr "Überprüfe die Wartelisteneinstellungen"
 
-#: src/Admin/Subscribers.php:343
+#: src/Admin/Subscribers.php:345
 msgid "ID"
 msgstr "ID"
 
-#: src/Admin/Subscribers.php:344 src/Service/WaitlistPrivacyService.php:131
+#: src/Admin/Subscribers.php:346 src/Service/WaitlistPrivacyService.php:131
 #: templates/myaccount/waitlists.php:39
 msgid "Product"
 msgstr "Produkt"
 
-#: src/Admin/Subscribers.php:345
+#: src/Admin/Subscribers.php:347
 msgid "Email"
 msgstr "E-Mail"
 
-#: src/Admin/Subscribers.php:347 templates/myaccount/waitlists.php:41
+#: src/Admin/Subscribers.php:349 templates/myaccount/waitlists.php:41
 msgid "Subscribed"
 msgstr "Abonniert"
 
-#: src/Admin/Subscribers.php:348 templates/myaccount/waitlists.php:42
+#: src/Admin/Subscribers.php:350 templates/myaccount/waitlists.php:42
 msgid "Actions"
 msgstr "Aktionen"
 
-#: src/Admin/Subscribers.php:388
+#: src/Admin/Subscribers.php:390
 msgid "Remove this subscriber from the waitlist?"
 msgstr ""
 
 #. translators: %s: subscriber email.
-#: src/Admin/Subscribers.php:389
+#: src/Admin/Subscribers.php:391
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
-#: src/Admin/Subscribers.php:391
+#: src/Admin/Subscribers.php:393
 msgid "Remove"
 msgstr ""
 
@@ -1002,6 +1003,12 @@ msgstr ""
 #: templates/single-product/waitlist-form.php:104
 msgid "Sending…"
 msgstr "Senden…"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:760
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Confirmation shown after a customer leaves a waitlist from My Account. "
