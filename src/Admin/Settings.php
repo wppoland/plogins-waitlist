@@ -36,6 +36,7 @@ final class Settings implements HasHooks
         add_action('admin_menu', [$this, 'addMenuPage']);
         add_filter('plugin_action_links_' . plugin_basename(\Waitlist\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
         // options.php checks manage_options unless the group says otherwise.
         add_filter('option_page_capability_' . self::PAGE, static fn (): string => 'manage_woocommerce');
         $this->proUpsell()->registerHooks();
@@ -741,5 +742,24 @@ final class Settings implements HasHooks
         }
 
         return $clean;
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Waitlist - Back in Stock for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'plogins-waitlist'),
+                '<a href="https://plogins.com/plogins-waitlist/privacy/">plogins.com/plogins-waitlist/privacy/</a>',
+            ))),
+        );
     }
 }
