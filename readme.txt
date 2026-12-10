@@ -4,7 +4,7 @@ Tags: back in stock, waitlist, out of stock, stock notification, email
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.17
+Stable tag: 1.1.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,9 @@ Waitlist stores each subscriber's email address, product, user ID and dates in a
 Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogins-waitlist/privacy/)
 
 == Changelog ==
+
+= 1.1.18 =
+* Privacy notice: readme privacy section and a pointer in the WordPress privacy policy guide.
 
 = 1.1.17 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
