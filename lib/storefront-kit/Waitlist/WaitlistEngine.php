@@ -200,27 +200,29 @@ final class WaitlistEngine
     /**
      * Counts a signup against a per-IP cap (10 an hour, IPv6 grouped by /64)
      * and a per-address cap (5 a day). True once either cap is reached.
-     * Shop managers and customers signing up their own account address are
-     * exempt; any other address from a logged-in customer is capped too, since
-     * customer accounts are usually open for anyone to register.
+     * Shop managers are exempt. A customer signing up their own account address
+     * gets a per-account cap (30 a day) instead, because WordPress does not
+     * verify that address and anyone can usually register an account.
      */
     private function signupThrottled(string $email): bool
     {
-        if (current_user_can('manage_woocommerce')
-            || (is_user_logged_in() && strcasecmp($email, (string) wp_get_current_user()->user_email) === 0)) {
+        if (current_user_can('manage_woocommerce')) {
             return false;
         }
 
-        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
-        $packed = $ip !== '' ? @inet_pton($ip) : false;
-        if (is_string($packed) && strlen($packed) === 16) {
-            $ip = bin2hex(substr($packed, 0, 8));
+        if (is_user_logged_in() && strcasecmp($email, (string) wp_get_current_user()->user_email) === 0) {
+            $caps = [$this->ajaxAction . '_u_' . get_current_user_id() => [30, DAY_IN_SECONDS]];
+        } else {
+            $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
+            $packed = $ip !== '' ? @inet_pton($ip) : false;
+            if (is_string($packed) && strlen($packed) === 16) {
+                $ip = bin2hex(substr($packed, 0, 8));
+            }
+            $caps = [
+                $this->ajaxAction . '_ip_' . md5($ip) => [10, HOUR_IN_SECONDS],
+                $this->ajaxAction . '_em_' . md5(strtolower($email)) => [5, DAY_IN_SECONDS],
+            ];
         }
-
-        $caps = [
-            $this->ajaxAction . '_ip_' . md5($ip) => [10, HOUR_IN_SECONDS],
-            $this->ajaxAction . '_em_' . md5(strtolower($email)) => [5, DAY_IN_SECONDS],
-        ];
 
         $throttled = false;
         foreach ($caps as $key => [$limit, $ttl]) {
