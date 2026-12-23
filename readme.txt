@@ -4,7 +4,7 @@ Tags: back in stock, waitlist, out of stock, stock notification, email
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.17
+Stable tag: 1.1.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,9 @@ Waitlist stores each subscriber's email address, product, user ID and dates in a
 Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogins-waitlist/privacy/)
 
 == Changelog ==
+
+= 1.1.18 =
+* Security (low): anyone could sign up unlimited third-party email addresses to the waitlist as a guest, so the shop would later mail restock notices to people who never asked. Guest signups are now capped per visitor and per address.
 
 = 1.1.17 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
@@ -344,6 +347,9 @@ Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.18 =
+Security release. Default installs with guest signups enabled were exposed to waitlist signups for third-party addresses. Update, nothing else to do.
 
 = 1.1.4 =
 Security release. Only the names of products restocked while still unpublished are exposed. Update, nothing else to do.
