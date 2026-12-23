@@ -186,9 +186,9 @@ final class WaitlistEngine
             wp_send_json_error(['message' => (string) ($this->getSettings()['login_required_text'] ?? $this->defaultMessage('login_required'))], 403);
         }
 
-        // Guests over the cap get the same success reply with nothing stored,
+        // Signups over the cap get the same success reply with nothing stored,
         // so the cap cannot be used to tell which addresses are already listed.
-        if (is_user_logged_in() || ! $this->guestSignupThrottled($email)) {
+        if (! $this->signupThrottled($email)) {
             $this->repository->subscribe($productId, $email, get_current_user_id() ?: null);
         }
 
@@ -198,11 +198,19 @@ final class WaitlistEngine
     }
 
     /**
-     * Counts a guest signup against a per-IP cap (10 an hour, IPv6 grouped by
-     * /64) and a per-address cap (5 a day). True once either cap is reached.
+     * Counts a signup against a per-IP cap (10 an hour, IPv6 grouped by /64)
+     * and a per-address cap (5 a day). True once either cap is reached.
+     * Shop managers and customers signing up their own account address are
+     * exempt; any other address from a logged-in customer is capped too, since
+     * customer accounts are usually open for anyone to register.
      */
-    private function guestSignupThrottled(string $email): bool
+    private function signupThrottled(string $email): bool
     {
+        if (current_user_can('manage_woocommerce')
+            || (is_user_logged_in() && strcasecmp($email, (string) wp_get_current_user()->user_email) === 0)) {
+            return false;
+        }
+
         $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
         $packed = $ip !== '' ? @inet_pton($ip) : false;
         if (is_string($packed) && strlen($packed) === 16) {

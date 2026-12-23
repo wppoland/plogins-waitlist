@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 /**
- * Guest waitlist signups are capped per IP and per address.
+ * Waitlist signups are capped per IP and per address, except a logged-in
+ * user's own address and shop managers.
  *
  * Run: php tests/signup-throttle-check.php
  */
@@ -35,6 +36,24 @@ function wp_unslash($value)
     return $value;
 }
 
+$GLOBALS['current_user'] = null;
+$GLOBALS['can_manage'] = false;
+
+function is_user_logged_in(): bool
+{
+    return $GLOBALS['current_user'] !== null;
+}
+
+function wp_get_current_user(): object
+{
+    return $GLOBALS['current_user'] ?? (object) ['user_email' => ''];
+}
+
+function current_user_can(string $cap): bool
+{
+    return $cap === 'manage_woocommerce' && $GLOBALS['can_manage'];
+}
+
 require_once __DIR__ . '/../lib/storefront-kit/Waitlist/WaitlistRepository.php';
 require_once __DIR__ . '/../lib/storefront-kit/Waitlist/WaitlistEngine.php';
 
@@ -64,7 +83,7 @@ $engine = new WaitlistEngine(
     },
 );
 
-$throttled = \Closure::bind(fn (string $email): bool => $this->guestSignupThrottled($email), $engine, WaitlistEngine::class);
+$throttled = \Closure::bind(fn (string $email): bool => $this->signupThrottled($email), $engine, WaitlistEngine::class);
 $failures = 0;
 $check = static function (string $label, bool $ok) use (&$failures): void {
     $failures += $ok ? 0 : 1;
@@ -95,5 +114,17 @@ $_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:ffff::1';
 $check('IPv6 addresses in one /64 share the cap', $throttled('another@example.com'));
 $_SERVER['REMOTE_ADDR'] = '2001:db8:1:3::1';
 $check('a different /64 has its own cap', ! $throttled('third@example.com'));
+
+$GLOBALS['transients'] = [];
+$_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+$GLOBALS['current_user'] = (object) ['user_email' => 'Me@example.com'];
+$results = [];
+for ($i = 0; $i < 11; $i++) {
+    $results[] = $throttled("victim{$i}@example.com");
+}
+$check('logged-in customer: third-party addresses are capped', $results[10] === true);
+$check('logged-in customer: own address is never capped', ! $throttled('me@EXAMPLE.com'));
+$GLOBALS['can_manage'] = true;
+$check('shop manager is never capped', ! $throttled('anyone@example.com'));
 
 exit($failures > 0 ? 1 : 0);

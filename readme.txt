@@ -146,7 +146,7 @@ Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogin
 == Changelog ==
 
 = 1.1.18 =
-* Security (low): anyone could sign up unlimited third-party email addresses to the waitlist as a guest, so the shop would later mail restock notices to people who never asked. Guest signups are now capped per visitor and per address.
+* Security (low): anyone could sign up unlimited third-party email addresses to the waitlist, as a guest or from a self-registered customer account, so the shop would later mail restock notices to people who never asked. Signups are now capped at 10 an hour per visitor IP and 5 a day per address. A logged-in customer's own account address and shop managers are not capped. Behind a proxy or CDN that does not pass the visitor IP to WordPress (REMOTE_ADDR), all visitors share one hourly cap.
 
 = 1.1.17 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
@@ -349,7 +349,7 @@ Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogin
 == Upgrade Notice ==
 
 = 1.1.18 =
-Security release. Default installs with guest signups enabled were exposed to waitlist signups for third-party addresses. Update, nothing else to do.
+Security release. Waitlist signups for third-party addresses were not capped. Update, nothing else to do.
 
 = 1.1.4 =
 Security release. Only the names of products restocked while still unpublished are exposed. Update, nothing else to do.
