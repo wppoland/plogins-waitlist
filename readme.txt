@@ -4,7 +4,7 @@ Tags: back in stock, waitlist, out of stock, stock notification, email
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.18
+Stable tag: 1.1.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,9 @@ Waitlist stores each subscriber's email address, product, user ID and dates in a
 Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogins-waitlist/privacy/)
 
 == Changelog ==
+
+= 1.1.19 =
+* Security (low): a logged-in customer could sign up their account address, which WordPress does not verify, without any limit. Own-address signups now have a per-account daily cap.
 
 = 1.1.18 =
 * Security (low): anyone could sign up unlimited third-party email addresses to the waitlist, as a guest or from a self-registered customer account, so the shop would later mail restock notices to people who never asked. Signups are now capped at 10 an hour per visitor IP and 5 a day per address. A logged-in customer's own account address and shop managers are not capped. Behind a proxy or CDN that does not pass the visitor IP to WordPress (REMOTE_ADDR), all visitors share one hourly cap.
@@ -347,6 +350,9 @@ Full details: [plogins.com/plogins-waitlist/privacy/](https://plogins.com/plogin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.19 =
+Security release. Default installs were exposed only to unsolicited waitlist signups; nothing beyond updating is needed.
 
 = 1.1.18 =
 Security release. Waitlist signups for third-party addresses were not capped. Update, nothing else to do.

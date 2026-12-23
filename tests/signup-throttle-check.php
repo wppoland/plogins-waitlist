@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /**
- * Waitlist signups are capped per IP and per address, except a logged-in
- * user's own address and shop managers.
+ * Waitlist signups are capped per IP and per address. Shop managers are
+ * exempt; a customer's own account address gets a per-account cap.
  *
  * Run: php tests/signup-throttle-check.php
  */
@@ -42,6 +42,11 @@ $GLOBALS['can_manage'] = false;
 function is_user_logged_in(): bool
 {
     return $GLOBALS['current_user'] !== null;
+}
+
+function get_current_user_id(): int
+{
+    return isset($GLOBALS['current_user']) ? 7 : 0;
 }
 
 function wp_get_current_user(): object
@@ -123,7 +128,12 @@ for ($i = 0; $i < 11; $i++) {
     $results[] = $throttled("victim{$i}@example.com");
 }
 $check('logged-in customer: third-party addresses are capped', $results[10] === true);
-$check('logged-in customer: own address is never capped', ! $throttled('me@EXAMPLE.com'));
+$own = [];
+for ($i = 0; $i < 31; $i++) {
+    $own[] = $throttled('me@EXAMPLE.com');
+}
+$check('logged-in customer: own address passes 30 a day', ! in_array(true, array_slice($own, 0, 30), true));
+$check('logged-in customer: own address is capped after 30', $own[30] === true);
 $GLOBALS['can_manage'] = true;
 $check('shop manager is never capped', ! $throttled('anyone@example.com'));
 
